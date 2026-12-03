@@ -898,9 +898,33 @@ body {
   .hero-description { order: 4; }
   .hero-buttons     { order: 5; }
   .hero-links       { order: 6; }
-  .hero-photo-frame { width: min(50vw, 190px); max-width: none; }
-  .hero-photo-frame::before { border-radius: 20px; }
-  .hero-photo-frame img { border-radius: 18px; }
+  /* Full-width 3:2 cover photo, zoomed slightly so the face sits in the centre.
+     --fx/--fy: face position within the 3:4 photo crop; --z: zoom. */
+  .hero-photo-col { align-self: stretch; }
+  .hero-photo-frame {
+    --fx: 0.465;
+    --fy: 0.48;
+    --z: 1.15;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 3 / 2;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background:
+      linear-gradient(var(--bg), var(--bg)) padding-box,
+      linear-gradient(135deg, var(--red), var(--pink), transparent 70%) border-box;
+    overflow: hidden;
+  }
+  .hero-photo-frame::before { display: none; }
+  .hero-photo-frame img {
+    position: absolute;
+    width: calc(var(--z) * 100%);
+    max-width: none;
+    max-height: none;
+    left: calc(50% - var(--fx) * var(--z) * 100%);
+    top: calc(50% - var(--fy) * var(--z) * 200%);
+    border-radius: 0;
+  }
   .hero-title {
     font-size: clamp(2.2rem, 10vw, 2.8rem);
     letter-spacing: -0.5px;
