@@ -900,7 +900,7 @@ body {
     gap: 10px;
     margin-bottom: 24px;
   }
-  .hero-buttons .btn { flex: 1 1 auto; justify-content: center; padding: 13px 16px; }
+  .hero-buttons .btn { flex: 1 1 auto; justify-content: center; padding: 13px 16px; white-space: nowrap; }
   .hero-buttons .btn-primary { flex-grow: 2; }
 
   /* Contact links as an iOS-style inset grouped list */
@@ -1018,6 +1018,12 @@ body {
   .courses-list .course-code { min-width: 76px; }
 
   .footer { display: none; }
+}
+
+/* Small phones (iPhone SE / mini) */
+@media (max-width: 360px) {
+  .hero-buttons .btn { padding: 12px 12px; font-size: 0.85rem; gap: 6px; }
+  .nav-link { font-size: 0.56rem; letter-spacing: 0; padding: 6px 0; }
 }
 
 /* ---------- TOUCH DEVICES ----------
