@@ -877,11 +877,24 @@ body {
   .hero { min-height: 0; padding-top: 52px; }
   .hero::after { background-size: 40px 40px; }
   .hero-content { padding: 28px 20px 8px; }
-  .hero-split { gap: 24px; }
-  .hero-photo-frame { max-width: 168px; }
-  .hero-photo-frame::before { border-radius: 22px; }
-  .hero-photo-frame img { border-radius: 20px; }
-  .hero-text-col { align-items: center; text-align: center; }
+  /* Single centred column; photo slots in between the name and the subtitle */
+  .hero-split {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+  }
+  .hero-text-col { display: contents; }
+  .hero-title       { order: 1; }
+  .hero-photo-col   { order: 2; margin: 2px 0 22px; }
+  .hero-subtitle    { order: 3; }
+  .hero-description { order: 4; }
+  .hero-buttons     { order: 5; }
+  .hero-links       { order: 6; }
+  .hero-photo-frame { width: min(50vw, 190px); max-width: none; }
+  .hero-photo-frame::before { border-radius: 20px; }
+  .hero-photo-frame img { border-radius: 18px; }
   .hero-title {
     font-size: clamp(2.2rem, 10vw, 2.8rem);
     letter-spacing: -0.5px;
