@@ -904,7 +904,7 @@ body {
   .hero-photo-frame {
     --fx: 0.465;
     --fy: 0.48;
-    --z: 1.15;
+    --z: 1.05;
     width: 100%;
     max-width: none;
     aspect-ratio: 3 / 2;
@@ -921,8 +921,9 @@ body {
     width: calc(var(--z) * 100%);
     max-width: none;
     max-height: none;
-    left: calc(50% - var(--fx) * var(--z) * 100%);
-    top: calc(50% - var(--fy) * var(--z) * 200%);
+    /* centre on the face, but never let the photo pull away from the frame edges */
+    left: clamp((1 - var(--z)) * 100%, 50% - var(--fx) * var(--z) * 100%, 0%);
+    top: clamp(100% - var(--z) * 200%, 50% - var(--fy) * var(--z) * 200%, 0%);
     border-radius: 0;
   }
   .hero-title {
