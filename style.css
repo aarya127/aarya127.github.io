@@ -898,12 +898,12 @@ body {
   .hero-description { order: 4; }
   .hero-buttons     { order: 5; }
   .hero-links       { order: 6; }
-  /* Full-width 3:2 cover photo, zoomed slightly so the face sits in the centre.
-     --fx/--fy: face position within the 3:4 photo crop; --z: zoom. */
+  /* Full-width 3:2 cover photo, framed on the head and upper body.
+     --fx/--fy: focal point within the 3:4 photo crop; --z: zoom. */
   .hero-photo-col { align-self: stretch; }
   .hero-photo-frame {
     --fx: 0.465;
-    --fy: 0.48;
+    --fy: 0.56;
     --z: 1.05;
     width: 100%;
     max-width: none;
